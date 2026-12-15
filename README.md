@@ -1,8 +1,9 @@
 # Ask My Notes
 
-Ask My Notes is a small full-stack application that answers questions from
-PDF notes. It retrieves relevant passages from a local ChromaDB collection,
-then uses Groq's AI API to generate an answer based only on those passages.
+Ask My Notes is a full-stack Retrieval-Augmented Generation (RAG) application
+that answers questions from PDF notes. It retrieves relevant passages from a
+local ChromaDB vector database, then uses Groq's AI API to generate an answer
+based only on those passages.
 
 ## Features
 
@@ -17,13 +18,14 @@ then uses Groq's AI API to generate an answer based only on those passages.
 
 - **Frontend:** React 19 and Vite
 - **Backend:** FastAPI
-- **Vector database:** ChromaDB
+- **Vector database and retrieval layer:** ChromaDB
 - **PDF processing:** PyPDF
 - **AI responses:** Groq API
 
-The frontend sends questions to the FastAPI backend. The backend searches
-ChromaDB for relevant note passages, sends those passages and the question
-to Groq, and returns the answer with source metadata.
+The frontend sends questions to the FastAPI backend. The backend uses ChromaDB
+to retrieve the most relevant note passages, sends those passages and the
+question to Groq, and returns the generated answer with source metadata. This
+retrieval-and-generation flow is the RAG pipeline.
 
 ## Project Structure
 
