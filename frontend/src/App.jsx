@@ -1,7 +1,8 @@
 import { useState } from "react";
 import "./App.css";
 
-const API = "http://localhost:8000";
+const API = import.meta.env.PROD ? "/api" : "http://localhost:8000";
+
 
 // Turns the sources into short text, like "rules.pdf p.2"
 function showSources(sources) {
@@ -20,7 +21,7 @@ function App() {
     setMessages((old) => [...old, msg]);
   }
 
-    // Runs when you press Ask
+  // Runs when you press Ask
   async function askQuestion() {
     if (!question.trim()) return;
     const myQuestion = question;
@@ -41,7 +42,7 @@ function App() {
     }
     setLoading(false);
   }
-    // BONUS: runs when you pick a PDF file
+  // BONUS: runs when you pick a PDF file
   async function uploadPdf(e) {
     const file = e.target.files[0];
     if (!file) return;
@@ -76,7 +77,7 @@ function App() {
         {loading && <div className="msg bot">Thinking… 🤔</div>}
       </div>
       <div className="ask-box">
-                <label className="upload">
+        <label className="upload">
           📎 PDF
           <input type="file" accept=".pdf" hidden onChange={uploadPdf} />
         </label>
